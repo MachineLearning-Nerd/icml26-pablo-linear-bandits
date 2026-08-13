@@ -56,5 +56,18 @@ After cleanup, verify:
 - every reachable author and committer uses the required identity;
 - local `main` tracks `origin/main` with a clean worktree.
 
-The live verification record is appended after the GitHub rename and branch
-cleanup are complete.
+## Live verification
+
+Verified on 2026-08-14 after publication cleanup:
+
+- Repository: `MachineLearning-Nerd/icml26-pablo-linear-bandits`.
+- Homepage: `https://arxiv.org/abs/2603.28201`.
+- Default branch: `main`.
+- GitHub exposes exactly the fifteen final branches listed above.
+- The remote has no `master` branch and no `orx/*` branch.
+- All reachable local and published history uses
+  `MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>` for
+  both author and committer.
+- The README, gate, status, source manifest, audit report, publication JSON,
+  output boundary, and branch audit are reachable from `main`.
+- The local `main` branch tracks `origin/main` and the worktree is clean.
