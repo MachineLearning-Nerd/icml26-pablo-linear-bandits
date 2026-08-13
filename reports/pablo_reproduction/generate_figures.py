@@ -113,7 +113,7 @@ def high_probability() -> None:
     ax.set_xticks(horizons)
     ax.set_xlabel("horizon T (d=16)")
     ax.set_ylabel("target quantile / displayed rate")
-    ax.set_title("Theorem 4.2: 27/27 declared envelopes cover; tight proxy diverges")
+    ax.set_title("Theorem 4.2/4.3: declared envelopes cover; tight proxy diverges")
     ax.legend(frameon=False, ncol=2)
     ax.grid(alpha=0.2)
     fig.savefig(OUT / "high_probability_scaled.png", dpi=180, bbox_inches="tight")

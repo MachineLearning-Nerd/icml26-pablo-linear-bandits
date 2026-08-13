@@ -26,4 +26,4 @@ The strongest limitation is one of scope, not a numerical divergence. The paper'
 | Dynamic/high-probability theorems | Prerequisites only | Full meta-algorithms |
 | Lower bound | Not attempted empirically | Proof audit |
 
-[Read the full visual report on GitHub](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md).
+[Read the full visual report on GitHub](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md).

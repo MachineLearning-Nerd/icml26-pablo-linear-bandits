@@ -581,7 +581,7 @@ def check_conjecture_53_boundary() -> dict[str, object]:
         and all(row["d"] > row["T"] for row in rows)
     )
     return {
-        "paper_claim": "Conjecture 5.3 proposes the oblivious-norm minimax uBLO rate Theta(||u|| sqrt(T (d v log ||u||))).",
+        "paper_claim": "Conjecture 5.3 proposes the oblivious-norm minimax uBLO rate Theta(||u|| sqrt(T (d vee log ||u||))).",
         "observed": {
             "paper_status": "explicitly left as an open problem",
             "certificate": "For every bounded loss sequence, the zero-action policy satisfies R_T(u)<=G||u||T by Cauchy--Schwarz.",
@@ -596,7 +596,7 @@ def check_conjecture_53_boundary() -> dict[str, object]:
             if falsifies_unqualified_form
             else "inconclusive boundary audit"
         ),
-        "scope": "This does not resolve the intended d<=T regime. It shows that the displayed statement needs either d=O(T) or a min{T,sqrt(T(d v log||u||))} cap.",
+        "scope": "This does not resolve the intended d<=T regime. It shows that the displayed statement needs either d=O(T) or a min{T,sqrt(T(d vee log||u||))} cap.",
     }
 
 

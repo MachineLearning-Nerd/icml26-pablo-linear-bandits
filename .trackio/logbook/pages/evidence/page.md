@@ -7,7 +7,7 @@
 -->
 ## Headline result
 
-![Exact estimator identities and the generic reduction agree with the paper's finite-computation predictions.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/main/reports/pablo_reproduction/images/headline_result.png)
+![Exact estimator identities and the generic reduction agree with the paper's finite-computation predictions.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/main/reports/pablo_reproduction/images/headline_result.png)
 
 Across 80 random positive-definite geometries, exhaustive enumeration of every `2d` perturbation outcome found:
 
@@ -19,12 +19,12 @@ The Corollary 2.2 stress test covered 96 additional instances. Maximum utilizati
 
 ## Dimension mechanism
 
-![Conditional RMS and support maximum have slopes one-half and one.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/main/reports/pablo_reproduction/images/dimension_gap.png)
+![Conditional RMS and support maximum have slopes one-half and one.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/main/reports/pablo_reproduction/images/dimension_gap.png)
 
 For the controlled sparse-loss family over `d = 2,…,128`, conditional RMS grew with fitted exponent `0.500`, while the support maximum grew with exponent `1.000`. This is the estimator mechanism behind the paper's √d comparator-regime separation.
 
 ## Negative control
 
-![The H condition is consequential.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/main/reports/pablo_reproduction/images/h_ablation.png)
+![The H condition is consequential.](https://raw.githubusercontent.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/main/reports/pablo_reproduction/images/h_ablation.png)
 
 Both bounds held through the stated spectral cap. The second-moment ratio was exactly `1.0` at the boundary and increased to `1.5` at `2×`; the support ratio also exceeded one under larger violations. The aligned in-domain result is therefore not produced by a test that always passes.

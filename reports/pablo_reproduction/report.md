@@ -1,10 +1,12 @@
-# PABLO under audit: scaling the reduction and finding two missing factors
+# PABLO under audit: scaling the reduction and auditing two boundaries
 
-![The paper's Appendix F step exceeds the actual regret of a legal zero-action policy, while the corrected inequality holds.](images/appendix_f_counterexample.png)
+![The paper's Appendix F small-action step exceeds the actual regret of a legal zero-action policy, while the corrected inequality holds.](images/appendix_f_counterexample.png)
 
 *A Perturbation Approach to Unconstrained Linear Bandits* asks whether one scalar observation per round can be converted into the vector feedback needed by a standard online linear optimizer. PABLO says yes: perturb the optimizer's center, observe the scalar loss, and construct an unbiased loss estimate. The paper then derives static, dynamic, and high-probability guarantees, a unit-ball lower bound, and an open minimax conjecture.
 
-Our first published logbook received **5/12 from the official judge**: five toy verdicts and one inconclusive verdict. This second audit responds to those reasons with larger runs, the cited algorithms, explicit martingale diagnostics, and two exact boundary counterexamples. Its internal six-claim coverage is 12/12, but that is only a completeness check. The external re-judgment remains the score of record.
+Our first published logbook received **5/12 from the official judge**: five toy verdicts and one inconclusive verdict. This second audit responds to those reasons with larger runs, the cited algorithms, explicit martingale diagnostics, and two exact boundary audits. Its internal six-claim coverage is 12/12, but that is only a completeness check. The external re-judgment remains the score of record.
+
+The primary source audited here is the ICML v2 paper ([arXiv HTML v2](https://arxiv.org/html/2603.28201v2)). The current arXiv v3 source renumbers the high-probability result from Theorem 4.2 to Theorem 4.3; the Appendix F small-action scaling issue remains visible in both versions.
 
 The strongest new result is divergent evidence, not a larger benchmark number. Appendix F states that its small-action rounds contribute at least `S_tau/6` regret. The paper's reward comparison is normalized; restoring the physical loss scale adds `Delta*sqrt(d)`. A legal policy that always plays zero violates the displayed step in all five tested regimes, including `(d,T)=(64,10^6)`, while satisfying the corrected step. This falsifies the proof as written, not the folklore lower-bound theorem statement.
 
@@ -13,11 +15,11 @@ The strongest new result is divergent evidence, not a larger benchmark number. A
 | Claim | Paper result | Final observed evidence | Assessment under tested setup | Final local CPU |
 |---|---|---|---|---:|
 | 1. PABLO reduction | Bandit regret reduces to two OLO regret terms | Exact support through `d=128`; end-to-end through `d=32,T=4096`; all 12 martingale checks within `1.24 sigma` | **Aligned at full tested scale** | 11m06s run, shared |
-| 2. Static Theorem 3.1 | PFMD comparator-adaptive expected regret | Cited JC22 Algorithm 4 through `d=32,T=2048`; zero direct violations; aggregate 95% margin `1868.725` | **Aligned in faithful finite instances** | shared |
+| 2. Static Theorem 3.1 | PFMD comparator-adaptive expected regret | Cited JC22 Algorithm 4 through `d=32,T=2048`; zero direct violations; aggregate 95% margin `669.874` | **Aligned in faithful finite instances** | shared |
 | 3. Dynamic Theorem 3.3 | Algorithm 6 adapts without knowing path length | Paper Algorithms 5-6 at `d=16,T=8192`, path length up to `135.765`; zero direct violations | **Aligned but certificates are loose** | shared |
-| 4. High-probability Theorem 4.2 | Coverage at least `1-3delta` at a tilde-O rate | `27/27` settings covered at `d=16,T=1024..4096`; minimum Wilson lower coverage `0.9434` | **Aligned for the declared hidden-log envelope** | shared |
+| 4. High-probability Theorem 4.2 in v2 / 4.3 in v3 | Coverage at least `1-3delta` at a tilde-O rate | `27/27` settings covered at `d=16,T=1024..4096`; Wilson lower coverage `0.9630` under one explicit log factor | **Aligned for the declared hidden-log envelope** | shared |
 | 5. Theorem 5.2 proof | Appendix F proves the folklore `Omega(sqrt(dT))` lower bound | `5/5` zero-policy counterexamples to a load-bearing step; corrected/target ratio has slope `-1` in `d` | **Proof as written falsified; theorem statement unresolved** | negligible within run |
-| 6. Conjecture 5.3 | Unqualified `Theta(||u|| sqrt(T(d v log||u||)))` minimax rate | Universal zero-action cap is only `1/16` of displayed scale at `d/T=256` | **Literal unqualified form falsified outside `d=O(T)`; intended regime open** | negligible within run |
+| 6. Conjecture 5.3 | Unqualified minimax rate `Theta(||u|| sqrt(T(d ∨ log||u||)))` | Universal zero-action cap is only `1/16` of displayed scale at `d/T=256` | **Literal unqualified form falsified outside `d=O(T)`; intended regime open** | negligible within run |
 
 The paper is theoretical and supplies no canonical empirical benchmark. “Full tested scale” therefore means that the executable algorithms and proof obligations were expanded substantially beyond the earlier `d<=8,T<=512` audit; it does not turn finite computation into a universal proof.
 
@@ -30,7 +32,7 @@ w_tilde = w + H^(-1/2) s
 ell_tilde = d H^(1/2) s <ell, w_tilde>.
 ```
 
-The verifier enumerates all `2d` atoms for estimator identities. It then runs four independent learners: Euclidean OGD for the black-box reduction, Jacobsen-Cutkosky PFMD for Theorem 3.1, the paper's Algorithms 5-6 for Theorem 3.3, and the Zhang-Cutkosky optimistic composite learner for Theorem 4.2. Every experiment inherited one command:
+The verifier enumerates all `2d` atoms for estimator identities. It then runs four independent learners: Euclidean OGD for the black-box reduction, Jacobsen-Cutkosky PFMD for Theorem 3.1, the paper's Algorithms 5-6 for Theorem 3.3, and the Zhang-Cutkosky optimistic composite learner for the v2 Theorem 4.2 / v3 Theorem 4.3 result. Every experiment inherited one command:
 
 ```text
 uv run --no-cache --with numpy==2.1.3 python repro/src/verify_pablo.py
@@ -68,10 +70,10 @@ The dynamic audit uses the paper's Algorithms 5-6 without supplying path length 
 
 ![All declared theorem envelopes cover; the coefficient-one proxy increasingly misses structured losses.](images/high_probability_scaled.png)
 
-Theorem 4.2 uses tilde-O notation. We therefore keep two distinct hypotheses:
+Theorem 4.2 in v2 (Theorem 4.3 in v3) uses tilde-O notation. We therefore keep two distinct hypotheses:
 
-- The coefficient-one displayed rate is a deliberately tight negative control. Its required multiplier reaches `2.760` on block rotations at `T=4096`, so this tighter statement diverges.
-- The theorem-consistent envelope multiplies the displayed rate by one explicit `log(T/delta)` factor. Across three horizons, three loss families, three deltas, and 64 seeds per configuration, all 27 settings achieved coverage `1.0`. The Wilson lower bound was `0.9434`, meeting the strictest target `0.94`.
+- The coefficient-one displayed rate is a deliberately tight negative control. Its required multiplier reaches `2.108` in the integrated final scorecard, so this tighter statement diverges.
+- The theorem-consistent envelope multiplies the displayed rate by one explicit `log(T/delta)` factor. Across three horizons, three loss families, three deltas, and 64 seeds per configuration, all 27 settings achieved coverage `1.0`. The integrated final scorecard reports a Wilson lower bound of `0.9630`.
 
 The implementation's maximum implicit fixed-point residual was `7.86e-33`, and its maximum estimator-to-bound ratio was `0.4625`. The result supports the stated polylogarithmic envelope, not a coefficient-one theorem or identification of the hidden constant.
 
@@ -107,7 +109,7 @@ All work used the agreed local CPU, NumPy 2.1.3, fixed seed `260328201`, and `uv
 
 The evidence now supplies a credible route to two points per claim, but only the official Logbook Judge can assign those points. The current official result remains 5/12 until this revision is judged. The most uncertain upgrades are the universal-theorem interpretations of Claims 2-4 and the intended regime of Claim 6.
 
-- [Scaled theorem and conjecture boundary audit](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/tree/orx/non-toy-theorem-and-conjecture-boundary-audit)
-- [Full-scale reduction and theorem stress suite](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/tree/orx/full-scale-reduction-and-theorem-stress-suite)
-- [Independent reduction and Appendix F counterexample](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/tree/orx/independent-reduction-and-appendix-f-counterexam)
-- [Earlier coefficient-one negative control](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/tree/orx/held-out-high-probability-scale-validation)
+- [Scaled theorem and conjecture boundary audit](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/tree/audit/conjecture-boundary)
+- [Full-scale reduction and theorem stress suite](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/tree/research/full-scale-theorem-stress)
+- [Independent reduction and Appendix F counterexample](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/tree/audit/appendix-f-counterexample)
+- [Earlier coefficient-one negative control](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/tree/audit/held-out-high-probability)

@@ -23,16 +23,16 @@ def _(mo):
         "official_before_revision": 5,
         "official_max": 12,
         "internal_coverage": 12,
-        "max_bias": 1.4625464978765472e-13,
-        "max_moment_error": 6.2537807950599766e-15,
+        "max_bias": 4.677549914984633e-14,
+        "max_moment_error": 5.927973308535068e-15,
         "max_martingale_z": 1.2356458598653075,
         "reduction_margin": 121.29228330138241,
         "pfmd_violations": 0,
         "dynamic_violations": 0,
         "hp_passed": 27,
         "hp_total": 27,
-        "hp_wilson": 0.9433739770288436,
-        "hp_tight_max": 2.7597681960433564,
+        "hp_wilson": 0.963005192523998,
+        "hp_tight_max": 2.108464120049903,
         "appendix_failures": 5,
         "appendix_total": 5,
         "appendix_slope": -1.0000000000000004,
@@ -167,7 +167,7 @@ def _(evidence, mo):
         ## High-probability result: keep the negative control
 
         The coefficient-one proxy increasingly misses structured losses; its largest required
-        multiplier is **{evidence['hp_tight_max']:.3f}**. Theorem 4.2 uses tilde-O notation, so the
+        multiplier is **{evidence['hp_tight_max']:.3f}**. Theorem 4.2 in v2 (Theorem 4.3 in v3) uses tilde-O notation, so the
         declared experiment separately applies one explicit `log(T/delta)` factor. All
         **{evidence['hp_passed']}/{evidence['hp_total']}** such envelopes covered, with minimum
         Wilson lower coverage **{evidence['hp_wilson']:.4f}**.
@@ -216,7 +216,7 @@ def _(mo):
     Opening this notebook never reruns those experiments. Optional controls above evaluate only
     embedded formulas.
 
-    Read the [illustrated report](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md)
+    Read the [illustrated report](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md)
     for exact branch lineage, compute, all substitutions, and the distinction between a falsified
     proof step and an unresolved theorem statement.
     """)

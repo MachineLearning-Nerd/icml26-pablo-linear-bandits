@@ -11,8 +11,8 @@ This logbook reproduces the central constructive claim in **A Perturbation Appro
 
 - [arXiv 2603.28201](https://arxiv.org/abs/2603.28201)
 - [OpenReview XSpBSHzJAg](https://openreview.net/forum?id=XSpBSHzJAg)
-- [Full illustrated report](https://github.com/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md)
-- [Interactive marimo tutorial](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-repro-XSpBSHzJAg-pablo-linear-bandits/blob/main/notebooks/pablo_reproduction.py)
+- [Full illustrated report](https://github.com/MachineLearning-Nerd/icml26-pablo-linear-bandits/blob/main/reports/pablo_reproduction/report.md)
+- [Interactive marimo tutorial](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-pablo-linear-bandits/blob/main/notebooks/pablo_reproduction.py)
 
 **Central question.** Can a learner that observes only one scalar loss per round construct a useful full loss-vector estimate for an online linear optimization learner?
 
